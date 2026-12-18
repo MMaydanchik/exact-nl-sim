@@ -1,6 +1,6 @@
-# Exact Simulation of Nested Logit Draws
+# Exact Simulation of Nested Logit Errors
 
-Code for Maydanchik, "Exact Simulation of Nested Logit Draws".
+Code for Maydanchik, "Exact Simulation of Nested Logit Errors".
 
 `R/nlsim_exact.R` draws exact nested logit errors for any tree, in base R.
 
@@ -45,8 +45,7 @@ errors <- nlsim_exact(n, tree)
 | `tables.R` | LaTeX rows for Tables 1-3, from `results/` |
 | `figures.R` | Figures 1 and 2 |
 
-Run each script from this folder, for example `Rscript table1.R`. Tables 1 and 2 take more than a day on one core, mostly for the Laplace method; on Mac or Linux, set the number of cores with `CORES=56 Rscript table1.R`. `figures.R` also prints the four numbers quoted in the note to Figure 2.
-
+Run each script from this folder, for example `Rscript table1.R`. Tables 1 and 2 take more than a day on one core, mostly for the Laplace method; on Mac or Linux, set the number of cores with `CORES=56 Rscript table1.R`.
 `results/`, `tables/`, and `figures/` hold the outputs used in the paper. `tables.R` rebuilds the LaTeX rows from `results/` without rerunning the tables, and `figures.R` runs on its own.
 
 The five comparison methods are in the other `R/nlsim_*.R` files. They need the packages `fourierin`, `pracma`, `PearsonDS`, and `statmod`; the tables also need `goftest`, and the figures need `ggplot2`, `tikzDevice`, and LaTeX. The paper's results were computed on the University of Chicago's Acropolis cluster (Intel Xeon E5-2690 v4 @ 2.60GHz), in R 4.4.1: Tables 1 and 2 on 56 cores each, and Table 3 on a dedicated 56-core node.
